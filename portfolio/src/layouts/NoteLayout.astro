@@ -18,8 +18,12 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
 const read = readingTime(entry.body ?? '');
 const path = noteUrl(entry);
 const canonical = entry.data.canonical ?? new URL(path, siteMeta.url).toString();
+// Notes without their own raster image use the site PNG; social networks do not render SVG.
+const ogImagePath = entry.data.ogImage.endsWith('.svg') ? siteMeta.ogImage : entry.data.ogImage;
 const ogAlt = `${entry.data.title} — an engineering note by ${siteMeta.name}`;
 const articleId = `${canonical}#article`;
+const brandedTitle = `${entry.data.title} | ${siteMeta.name}`;
+const pageTitle = brandedTitle.length <= 65 ? brandedTitle : entry.data.title;
 const articleStructuredData = {
   '@type': 'Article',
   '@id': articleId,
@@ -28,7 +32,7 @@ const articleStructuredData = {
   datePublished: entry.data.publishedDate.toISOString(),
   dateModified: (entry.data.updatedDate ?? entry.data.publishedDate).toISOString(),
   mainEntityOfPage: canonical,
-  image: new URL(entry.data.ogImage, siteMeta.url).toString(),
+  image: new URL(ogImagePath, siteMeta.url).toString(),
   author: { '@id': `${siteMeta.url}/#person` },
   publisher: { '@id': `${siteMeta.url}/#person` },
   keywords: entry.data.tags.join(', '),
@@ -45,21 +49,22 @@ const breadcrumbStructuredData = {
 ---
 
 <SiteLayout
-  title={`${entry.data.title} | Jariel Balberona`}
+  title={pageTitle}
   description={entry.data.description}
   activeNav="notes"
-  ogImage={entry.data.ogImage}
+  ogImage={ogImagePath}
   ogImageAlt={ogAlt}
   ogType="article"
   canonical={canonical}
   publishedDate={entry.data.publishedDate}
   updatedDate={entry.data.updatedDate}
   additionalStructuredData={[articleStructuredData, breadcrumbStructuredData]}
+  markdownPath={`${path.replace(/\/$/, "")}.md`}
 >
   <article>
     <header class="mb-12 border-b border-line pb-10">
       <nav aria-label="Breadcrumb" class="mb-6 text-sm text-ink-soft">
-        <a href="/notes" class="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Notes</a>
+        <a href="/notes/" class="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Notes</a>
         <span aria-hidden="true"> / </span>
         <span aria-current="page">{entry.data.title}</span>
       </nav>

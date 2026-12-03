@@ -80,7 +80,7 @@ Ordr.now is also the primary environment in which I apply AI-native engineering 
 
 The authority remains bounded. Financial behavior, identity and tenant scope, destructive operations, ambiguous recovery, and release judgment require deterministic controls or human approval. A successful code generation step is never treated as proof that the product works.
 
-Read [the detailed Ordr.now agentic engineering workflow](/notes/ordr-now-agentic-engineering-loop) for the repository-owned lifecycle, worktree isolation, offline execution path, device proof, and production-canary boundaries behind this case study.
+Read [the detailed Ordr.now agentic engineering workflow](/notes/ordr-now-agentic-engineering-loop/) for the repository-owned lifecycle, worktree isolation, offline execution path, device proof, and production-canary boundaries behind this case study.
 
 ## Offline Recovery and Idempotent Synchronization
 
@@ -120,7 +120,7 @@ These statements describe verified behavioral categories, not a claim that every
 
 The release process demonstrated that AI-assisted implementation was subordinate to explicit behavioral proof across local persistence, authorization, synchronization, backend effects, and physical-device behavior.
 
-This is one independently owned implementation context for the broader [agentic closed-loop development model](/notes/agentic-closed-loop-development). The methodology is general; the proof above is specific to the responsibilities and evidence that can be publicly attributed to Ordr.now.
+This is one independently owned implementation context for the broader [agentic closed-loop development model](/notes/agentic-closed-loop-development/). The methodology is general; the proof above is specific to the responsibilities and evidence that can be publicly attributed to Ordr.now.
 
 ## Why it matters
 

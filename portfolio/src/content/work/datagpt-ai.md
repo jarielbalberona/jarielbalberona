@@ -49,3 +49,13 @@ AI-assisted products lose credibility when the interface hides what the system i
 ## Boundary
 
 This is evidence of applied product engineering around AI-assisted analytics, not a claim of adjacent research or infrastructure expertise.
+
+## Specific work
+
+- Built analytical interfaces for an AI product, including heatmaps, treemaps and stacked bars, with explicit progress, result and failure states for asynchronous queries.
+- Built the Agents V1 node-based workflow interface for data-source, prompt, condition and recipient flows using React and TypeScript.
+
+## Related
+
+- [Ordr.now](/work/ordr-now/): the hospitality platform I founded and lead as CTO, and where I apply the same engineering standards end to end.
+- [Approach](/ai-native-engineering/): how I combine conventional engineering with governed agent execution.

@@ -1,10 +1,20 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteMeta } from '../data/site';
 import { formatNoteDate, isPublishedNote, noteUrl, readingTime, sortNotesNewestFirst } from '../lib/notes';
 
 const [ordrNow] = (await getCollection('work')).filter((entry) => entry.id === 'ordr-now');
 const latestNotes = (await getCollection('notes')).filter(isPublishedNote).sort(sortNotesNewestFirst).slice(0, 3);
+
+const profilePage = {
+  '@type': 'ProfilePage',
+  '@id': `${siteMeta.url}/#profile`,
+  url: `${siteMeta.url}/`,
+  name: siteMeta.title,
+  mainEntity: { '@id': `${siteMeta.url}/#person` },
+  isPartOf: { '@id': `${siteMeta.url}/#website` },
+};
 
 const practice = [
   {
@@ -26,18 +36,20 @@ const practice = [
   title="Jariel Balberona | Staff-Level AI-Native Software Engineer"
   description="Staff-level software engineer specializing in AI-native product development, agentic engineering systems, and governed autonomous software delivery."
   activeNav="home"
+  additionalStructuredData={[profilePage]}
 >
   <section class="mb-20">
     <p class="mb-5 text-xs font-mono uppercase tracking-widest text-ink-soft">Staff-Level AI-Native Software Engineer</p>
     <h1 class="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
       I design and ship production platforms end to end, with a focus on governed agentic engineering systems.
     </h1>
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink">{siteMeta.bio}</p>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
       I translate product intent into implemented, verified, and deployed software. The work combines 10+ years of conventional product and platform engineering with structured agent execution, closed-loop verification, and explicit human accountability.
     </p>
     <div class="mt-8 flex flex-wrap gap-4">
-      <a href="/work" class="inline-flex bg-ink px-5 py-2.5 text-sm font-medium text-paper no-underline hover:bg-ink-soft">See the work</a>
-      <a href="/ai-native-engineering" class="inline-flex border border-line px-5 py-2.5 text-sm font-medium text-ink no-underline hover:border-ink">How I engineer with AI</a>
+      <a href="/work/" class="inline-flex bg-ink px-5 py-2.5 text-sm font-medium text-paper no-underline hover:bg-ink-soft">See the work</a>
+      <a href="/ai-native-engineering/" class="inline-flex border border-line px-5 py-2.5 text-sm font-medium text-ink no-underline hover:border-ink">How I engineer with AI</a>
     </div>
   </section>
 
@@ -50,7 +62,7 @@ const practice = [
         A multi-tenant hospitality platform spanning offline-first point of sale, ordering, kitchen operations, inventory, synchronization, and cloud delivery. I own the product and technical system end to end.
       </p>
       <div class="mt-7 flex flex-wrap gap-4">
-        <a href="/work/ordr-now" class="inline-flex bg-ink px-5 py-2.5 text-sm font-medium text-paper no-underline hover:bg-ink-soft">Read the case study</a>
+        <a href="/work/ordr-now/" class="inline-flex bg-ink px-5 py-2.5 text-sm font-medium text-paper no-underline hover:bg-ink-soft">Read the case study</a>
         {ordrNow.data.liveUrl && <a href={ordrNow.data.liveUrl} data-analytics-event="ordr_now_click" data-analytics-location="home_anchor_case" class="inline-flex border border-line px-5 py-2.5 text-sm font-medium text-ink no-underline hover:border-ink">Visit Ordr.now</a>}
       </div>
     </section>
@@ -89,7 +101,7 @@ const practice = [
           </li>
         ))}
       </ol>
-      <a href="/notes" class="mt-6 inline-flex text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">All notes</a>
+      <a href="/notes/" class="mt-6 inline-flex text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">All notes</a>
     </section>
   )}
 
@@ -97,6 +109,6 @@ const practice = [
     <p class="mb-3 text-xs font-mono uppercase tracking-widest text-ink-soft">Availability</p>
     <h2 id="contact-heading" class="max-w-2xl text-2xl font-semibold leading-tight tracking-tight text-ink">Staff-level roles and selective consulting.</h2>
     <p class="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">Open to staff-level AI-native product engineering and platform engineering roles, as well as selective consulting engagements.</p>
-    <a href="/contact" class="mt-6 inline-flex text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Start a conversation</a>
+    <a href="/contact/" class="mt-6 inline-flex text-sm font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Start a conversation</a>
   </section>
 </SiteLayout>

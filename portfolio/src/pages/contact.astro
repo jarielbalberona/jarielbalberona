@@ -8,12 +8,46 @@ const contactLinks = [
   { label: 'GitHub', value: 'github.com/jarielbalberona', href: siteMeta.github, event: 'github_click', location: 'contact_links' },
   { label: 'CV', value: 'Open the PDF', href: siteMeta.cvUrl, event: 'cv_download', location: 'contact_links' },
 ];
+
+// Shown on the page and repeated as FAQPage data. Facts come from src/data/cv.json.
+const faqs = [
+  {
+    question: 'What kind of work are you open to?',
+    answer: 'Staff-level AI-native product engineering and platform engineering roles, as well as selective consulting engagements with a clear scope.',
+  },
+  {
+    question: 'Where are you based?',
+    answer: 'In the Philippines (UTC+8). I work remotely and I am open to relocation.',
+  },
+  {
+    question: 'What is Ordr.now?',
+    answer: 'Ordr.now is the hospitality platform I founded and lead as CTO. It spans offline-first point of sale, customer ordering, kitchen operations, inventory, and cloud delivery.',
+  },
+  {
+    question: 'What is your core stack?',
+    answer: 'TypeScript, React and Next.js, Node.js, PostgreSQL, React Native and Expo, AWS and Azure, Docker and Terraform, with Vitest and Playwright for testing.',
+  },
+  {
+    question: 'How do I get in touch?',
+    answer: 'Email is fastest. LinkedIn works too, and the CV is available as a PDF on this page.',
+  },
+];
+const faqStructuredData = {
+  '@type': 'FAQPage',
+  '@id': `${siteMeta.url}/contact/#faq`,
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
 ---
 
 <SiteLayout
   title="Contact | Jariel Balberona"
   description="Discuss a staff-level AI-native engineering role or a clearly scoped technical engagement with Jariel Balberona."
   activeNav="contact"
+  additionalStructuredData={[faqStructuredData]}
 >
   <section class="mb-16">
     <p class="mb-5 text-xs font-mono uppercase tracking-widest text-ink-soft">Contact</p>
@@ -33,5 +67,18 @@ const contactLinks = [
         <a href={item.href} data-analytics-event={item.event} data-analytics-location={item.location} class="mt-3 inline-block break-all text-base font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">{item.value}</a>
       </article>
     ))}
+  </section>
+
+  <section class="mt-16 border-t border-line pt-8" aria-labelledby="faq-heading">
+    <p class="mb-3 text-xs font-mono uppercase tracking-widest text-ink-soft">Questions</p>
+    <h2 id="faq-heading" class="max-w-2xl text-2xl font-semibold leading-tight tracking-tight text-ink">Before you write.</h2>
+    <dl class="mt-6 space-y-6">
+      {faqs.map((item) => (
+        <div class="border-t border-line pt-4">
+          <dt class="text-base font-semibold text-ink">{item.question}</dt>
+          <dd class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-soft">{item.answer}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
 </SiteLayout>

@@ -18,6 +18,9 @@ interface Props {
   publishedDate?: Date;
   updatedDate?: Date;
   additionalStructuredData?: Record<string, unknown>[];
+  /** Plain Markdown copy of this page, advertised to AI tools. */
+  markdownPath?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -33,6 +36,8 @@ const {
   publishedDate,
   updatedDate,
   additionalStructuredData = [],
+  markdownPath,
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteMeta.url).toString();
@@ -46,7 +51,18 @@ const structuredData = {
       name: siteMeta.name,
       url: siteMeta.url,
       jobTitle: 'Staff-Level AI-Native Software Engineer',
+      description: siteMeta.bio,
+      homeLocation: { '@type': 'Country', name: siteMeta.country },
+      knowsAbout: siteMeta.knowsAbout,
+      worksFor: { '@id': `${siteMeta.url}/#ordr-now` },
       sameAs: [siteMeta.linkedin, siteMeta.github],
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${siteMeta.url}/#ordr-now`,
+      name: siteMeta.ordrNow.name,
+      url: siteMeta.ordrNow.url,
+      founder: { '@id': `${siteMeta.url}/#person` },
     },
     {
       '@type': 'WebSite',
@@ -68,6 +84,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="google-site-verification" content="GzufsVA1_dOCwjO51JI8F804YZ7-cHlSjqsKZqGVpQQ" />
     <meta name="theme-color" content={siteMeta.themeColor} />
     <meta property="og:title" content={title} />
@@ -87,6 +104,9 @@ const structuredData = {
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" type="application/rss+xml" title="Jariel Balberona Notes" href={`${siteMeta.url}/rss.xml`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="alternate" type="text/plain" title="Site summary for AI tools" href={`${siteMeta.url}/llms.txt`} />
+    {markdownPath && <link rel="alternate" type="text/markdown" href={new URL(markdownPath, siteMeta.url).toString()} />}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <GoogleAnalytics />
   </head>

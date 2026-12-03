@@ -1,6 +1,6 @@
 ---
 title: "When the Agents Outgrew the Laptop"
-description: "Agents need to run around the clock, and a 16 GB laptop cannot do that. Why the work moved to a remote Linux server, how the setup is organized, and what it taught me about cleanup, permissions, and approval."
+description: "A 16 GB laptop cannot run agents around the clock. Why the work moved to a remote Linux server, how it is organized, and what it taught me about permissions."
 summary: "A 2021 laptop could not hold containers, databases, and several agents at once, and the agents stopped whenever it slept. A server lets them run 24/7. The useful lessons came after the move."
 publishedDate: 2026-11-11
 draft: false
@@ -14,7 +14,7 @@ tags:
 ogImage: /og-default.svg
 ---
 
-The [closed-loop development model](/notes/agentic-closed-loop-development) describes how agent work should be bounded, verified, and released. It says nothing about where that work physically runs. For a long time the answer was my laptop, and this year that stopped being enough.
+The [closed-loop development model](/notes/agentic-closed-loop-development/) describes how agent work should be bounded, verified, and released. It says nothing about where that work physically runs. For a long time the answer was my laptop, and this year that stopped being enough.
 
 This note is about the setup that replaced it: agents on a remote Linux server, with the laptop reduced to a screen and a place to approve things. It covers why I did it, how it is organized, how I use it away from the desk, and what I learned getting it right.
 
@@ -42,7 +42,7 @@ The laptop keeps the things that need me or need hardware on my desk:
 
 - a browser where I am signed in, for dashboards and consoles;
 - anything behind multi-factor authentication;
-- physical devices. For [Ordr.now](/work/ordr-now), the Android tablets used for point-of-sale verification plug into the laptop, so device proof stays local.
+- physical devices. For [Ordr.now](/work/ordr-now/), the Android tablets used for point-of-sale verification plug into the laptop, so device proof stays local.
 
 When I measured the laptop afterwards, the container virtual machine was stopped, swap use was zero, and more than half the memory was free. What still used processor time was the interface in front of me, not background compute.
 
@@ -104,7 +104,7 @@ The honest version is narrower than the phrase suggests.
 
 The agents can keep working while I am away. Investigation, implementation, tests, and evidence collection continue without me. That part is real, and it is the reason for the server.
 
-The decisions do not move at that speed. Credentials, production changes, destructive operations, and releases still wait for me, as the [bounded-autonomy boundaries](/notes/agentic-closed-loop-development#7-bounded-autonomy) say they should. A night of unattended work often ends at a single approval that has been sitting since the first hour.
+The decisions do not move at that speed. Credentials, production changes, destructive operations, and releases still wait for me, as the [bounded-autonomy boundaries](/notes/agentic-closed-loop-development/#7-bounded-autonomy) say they should. A night of unattended work often ends at a single approval that has been sitting since the first hour.
 
 So the measure that matters is not how many hours the agents ran. It is how long finished work waits for a decision, and whether what waited was prepared well enough for me to decide quickly.
 

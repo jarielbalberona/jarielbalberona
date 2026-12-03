@@ -53,3 +53,13 @@ The role required moving between product and platform concerns without treating 
 ## Production constraint
 
 The systems could not be paused for a clean rewrite. Modernization had to preserve existing behavior while improving application structure, release repeatability, and operational diagnostics.
+
+## Specific work
+
+- Modernized production applications with Next.js, TypeScript, tRPC and Prisma while retaining the existing database and continued feature delivery.
+- Built CI/CD and infrastructure automation with GitHub Actions, Terraform and Docker; supported AWS / Azure delivery and Grafana, Prometheus and Loki observability.
+
+## Related
+
+- [Ordr.now](/work/ordr-now/): the hospitality platform I founded and lead as CTO, and where I apply the same engineering standards end to end.
+- [Approach](/ai-native-engineering/): how I combine conventional engineering with governed agent execution.

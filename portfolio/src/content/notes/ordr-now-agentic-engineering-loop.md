@@ -17,11 +17,11 @@ tags:
 ogImage: /images/notes/ordr-now-agentic-engineering-loop.png
 ---
 
-The [general closed-loop development model](/notes/agentic-closed-loop-development) describes a reusable method: translate intent into bounded work, ground execution in repository context, verify at the highest practical layer, correct within limits, and keep consequential decisions human-owned.
+The [general closed-loop development model](/notes/agentic-closed-loop-development/) describes a reusable method: translate intent into bounded work, ground execution in repository context, verify at the highest practical layer, correct within limits, and keep consequential decisions human-owned.
 
 Ordr.now is where I apply that method to an owned production system. The product spans an authenticated API, PostgreSQL, an offline-first Android point-of-sale application, venue operations, synchronization, recovery, and a separate venue-device application under active development. A change that looks local at the interface can cross every one of those boundaries.
 
-This note explains the operating system around that work. It complements the [Ordr.now product case study](/work/ordr-now), which focuses on product ownership, architecture, engineering constraints, and outcomes. It also shows what the broader [AI-native engineering model](/ai-native-engineering) looks like after the slogans and generic diagrams are removed.
+This note explains the operating system around that work. It complements the [Ordr.now product case study](/work/ordr-now/), which focuses on product ownership, architecture, engineering constraints, and outcomes. It also shows what the broader [AI-native engineering model](/ai-native-engineering/) looks like after the slogans and generic diagrams are removed.
 
 ## 1. Why Ordr.now needs a closed engineering loop
 

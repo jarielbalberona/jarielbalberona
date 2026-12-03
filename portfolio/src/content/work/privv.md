@@ -52,3 +52,14 @@ The work improved the structure used to evolve complex interfaces without treati
 ## Production constraint
 
 Dense planning interfaces carry significant interaction state. Changes have to preserve established user workflows while making the application easier to maintain. That requires incremental architecture work rather than broad rewrites or unsupported outcome claims.
+
+## Specific work
+
+- Led incremental frontend modernization from CRA to Vite, SASS to Tailwind CSS v4 and React 17 to 19 while preserving established production behavior.
+- Restructured the application into feature modules and moved Redux-heavy server-data flows to TanStack Query and Zustand, with explicit cache invalidation and optimistic updates.
+- Introduced Vitest, Biome and delivery checks, and delivered features across the frontend and NestJS / PostgreSQL backend.
+
+## Related
+
+- [Ordr.now](/work/ordr-now/): the hospitality platform I founded and lead as CTO, and where I apply the same engineering standards end to end.
+- [Approach](/ai-native-engineering/): how I combine conventional engineering with governed agent execution.

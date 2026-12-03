@@ -1,6 +1,6 @@
 ---
 title: "Context Engineering: Why Repository-Owned Instructions Outperform One-Off Prompts"
-description: "How scoped, versioned, and reviewable repository context improves agent reliability more than increasingly elaborate one-off prompts, with the Ordr.now repository as the worked example."
+description: "Why scoped, versioned, reviewable repository context makes agents more reliable than ever more elaborate one-off prompts, with Ordr.now as the worked example."
 summary: "Agent reliability depends less on a clever prompt and more on accurate, scoped, versioned context that lives with the code. How Ordr.now lays it out, and how it goes stale."
 publishedDate: 2026-11-11
 draft: false
@@ -18,7 +18,7 @@ Agent reliability depends less on writing a clever prompt and more on maintainin
 
 A strong prompt can frame one task. It cannot reliably carry the architecture, domain model, operational constraints, release rules, and accumulated decisions of a production system. Packing all of that into every conversation creates repetition and drift, and it makes the latest message look like the source of truth.
 
-The [closed-loop development model](/notes/agentic-closed-loop-development#5-context-engineering) treats durable context as one of its foundations. This note goes one level down: what belongs in that context, how to layer it, how I lay it out in Ordr.now, and how it goes stale.
+The [closed-loop development model](/notes/agentic-closed-loop-development/#5-context-engineering) treats durable context as one of its foundations. This note goes one level down: what belongs in that context, how to layer it, how I lay it out in Ordr.now, and how it goes stale.
 
 ## 1. Prompts are transient, context is durable
 
@@ -69,7 +69,7 @@ When the written context and the code disagree, the agent should report the disc
 
 ## 4. How Ordr.now lays it out
 
-[Ordr.now](/work/ordr-now) is a monorepo with an API, several web applications, an offline-first mobile POS, and shared packages. Its context is organized the way this note describes.
+[Ordr.now](/work/ordr-now/) is a monorepo with an API, several web applications, an offline-first mobile POS, and shared packages. Its context is organized the way this note describes.
 
 **A short root file with a reading order.** The root instruction file is about 120 lines. It opens with what to read, in order: the product and terminology references, the relevant detailed canon, the system overview, the nearest nested instruction file, and then the current code and tests. It also states the layout, the pinned runtime and package manager, and the canonical commands.
 

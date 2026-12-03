@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { siteMeta } from '../../data/site';
 
 export async function getStaticPaths() {
   const entries = await getCollection('work');
@@ -13,12 +14,23 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const pageUrl = `${siteMeta.url}/work/${entry.id}/`;
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  '@id': `${pageUrl}#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteMeta.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: `${siteMeta.url}/work/` },
+    { '@type': 'ListItem', position: 3, name: entry.data.title, item: pageUrl },
+  ],
+};
 ---
 
 <SiteLayout
   title={`${entry.data.title} | Work | Jariel Balberona`}
   description={entry.data.summary}
   activeNav="work"
+  additionalStructuredData={[breadcrumb]}
 >
   <article>
     <section class="mb-16">
@@ -66,7 +78,7 @@ const { Content } = await render(entry);
         </div>
       </div>
       <div class="mt-10 flex flex-wrap gap-4">
-        <a href="/work" class="inline-flex border border-line px-5 py-2.5 text-sm font-medium text-ink no-underline hover:border-ink hover:text-ink transition-colors">Back to work</a>
+        <a href="/work/" class="inline-flex border border-line px-5 py-2.5 text-sm font-medium text-ink no-underline hover:border-ink hover:text-ink transition-colors">Back to work</a>
         {entry.data.liveUrl && (
           <a href={entry.data.liveUrl} data-analytics-event={entry.id === 'ordr-now' ? 'ordr_now_click' : undefined} data-analytics-location={entry.id === 'ordr-now' ? 'ordr_case_study' : undefined} class="inline-flex border border-line px-5 py-2.5 text-sm font-medium text-ink no-underline hover:border-ink hover:text-ink transition-colors">
             Visit live site

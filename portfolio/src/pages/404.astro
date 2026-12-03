@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Page not found | Jariel Balberona"
+  description="This page does not exist on jarielbalberona.dev."
+  activeNav=""
+  canonical="https://jarielbalberona.dev/404/"
+  noindex
+>
+  <section>
+    <p class="mb-5 text-xs font-mono uppercase tracking-widest text-ink-soft">404</p>
+    <h1 class="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">This page does not exist.</h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">The link may be old, or the address may have a typo. These pages are a good place to start.</p>
+    <ul class="mt-8 space-y-3 text-base">
+      <li><a href="/" class="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Home</a></li>
+      <li><a href="/work/" class="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Work</a></li>
+      <li><a href="/notes/" class="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Notes</a></li>
+      <li><a href="/contact/" class="font-semibold text-ink underline decoration-line underline-offset-4 hover:decoration-ink">Contact</a></li>
+    </ul>
+  </section>
+</SiteLayout>
