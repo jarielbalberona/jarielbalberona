@@ -1,7 +1,7 @@
 ---
 title: "When the Agents Became a Team"
 description: "Several coding agents on one project need roles, review tiers, and merge rules, not just a server. How I organized them, and what a week of output does and does not prove."
-summary: "A lead, lanes that each own one area, a device assistant, and fresh reviewers. Two review tiers decide what each change has to pay. Every screen of an app built in about a week, which is not the same as shipped, and why the remaining risk sat with the people."
+summary: "A lead, lanes that each own one area, a device assistant, and fresh reviewers. Two review tiers decide what each change has to pay. Every screen of an app built in about a week, which is not the same as shipped, why the remaining risk sat with the people, and where the app stands now."
 publishedDate: 2026-12-11
 draft: false
 featured: false
@@ -17,7 +17,7 @@ ogImage: /og-default.svg
 
 [When the Agents Outgrew the Laptop](/notes/when-the-agents-outgrew-the-laptop/) covers where my agents run. [When the Agents Outran the Usage Limit](/notes/when-the-agents-outran-the-usage-limit/) covers the account they run under. Neither says how four to six sessions on the same project avoid getting in each other's way.
 
-This note covers that. It comes from one project, an offline-first mobile app, which I am keeping anonymous. It is not Ordr.now. I was the owner, there was one physical tablet, and near the end a second person began contributing. The app is built and tested on an emulator. It is not launched. I am not claiming the pace transfers to another codebase.
+This note covers that. It comes from one project, an offline-first mobile app, which I am keeping anonymous. It is not Ordr.now. I was the owner, there was one physical tablet, and near the end a second person began contributing. At the end of the week described here, the app was built and tested on an emulator, and not launched. It has since gone into production use. That use is private: the app is not publicly published. I am not claiming the pace transfers to another codebase.
 
 ## 1. Roles, including what each one never does
 
@@ -77,9 +77,11 @@ This is the [authority split](/notes/agentic-closed-loop-development/#7-bounded-
 
 Development did not wait for hardware. Anything only a real device could prove went on a deferred list. Every claim carried the level it was proven at: code, runtime, emulator, physical device, physical peripheral, production. The reasoning is in the [Ordr.now note on device proof](/notes/ordr-now-agentic-engineering-loop/#9-simulator-versus-physical-device-proof).
 
-That discipline is what lets me say where the project stands without rounding up. Every screen in the specification is built, passes its tests, and was exercised on an emulator. The physical tablet has only seen older builds. The peripheral hardware the app depends on has not been tested at all, and rollout has not started.
+That discipline is what let me say where the project stood at the end of the week without rounding up. Every screen in the specification was built, passed its tests, and had been exercised on an emulator. The physical tablet had only seen older builds. The peripheral hardware the app depends on had not been tested at all, and rollout had not started.
 
-"Built" does not mean anyone has used it at work. The untested hardware is the largest open risk, and a week of fast merging did nothing to reduce it.
+"Built" did not mean anyone had used it at work. The untested hardware was the largest open risk, and a week of fast merging did nothing to reduce it.
+
+The app is now in production use. It is private and not publicly published. I am recording that as a separate fact, because it came after the week this note measures. The numbers below describe the build, not the rollout.
 
 ## 5. The numbers, and how to read them
 
@@ -121,4 +123,4 @@ A rule that binds the agents and not the owner leaves the owner as the way aroun
 
 A server gave the agents room and a second account gave them hours. Neither made them safe to run several at a time. Roles with stated limits, review priced by risk, and authority written as checkable conditions did that.
 
-What the week proved is narrower than the pull request count suggests. It proved that a bounded team of agents can build a specified app quickly without the review rules giving way. It did not prove the app works on real hardware, and it showed that the remaining risk sits with the people around the agents, starting with me.
+What the week proved is narrower than the pull request count suggests. It proved that a bounded team of agents can build a specified app quickly without the review rules giving way. It did not prove the app works on real hardware, and it showed that the remaining risk sits with the people around the agents, starting with me. Production use came afterwards, as its own step.
