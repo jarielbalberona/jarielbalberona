@@ -113,3 +113,5 @@ So the measure that matters is not how many hours the agents ran. It is how long
 A 16 GB laptop was the reason I moved, and it turned out to be the smallest part of the story. The server solved memory in a day. Everything after that was about the same subjects as the rest of these notes: bounded authority, disposable state, evidence, and a human decision at the points that matter.
 
 The objective was never agents that run all night. It is work that is ready for a decision when I open the laptop.
+
+Two later notes continue from here. [When the Agents Outran the Usage Limit](/notes/when-the-agents-outran-the-usage-limit/) covers the account the agents run under, and [When the Agents Became a Team](/notes/when-the-agents-became-a-team/) covers how several of them share one project.

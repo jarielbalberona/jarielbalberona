@@ -1,6 +1,6 @@
 ---
 title: "When the Agents Outran the Usage Limit"
-description: "One subscription's usage limit did not cover my agent workload, so the setup runs under two accounts and switches between them. What the switch costs, and what it showed about where state lives."
+description: "One usage limit did not cover my agent workload, so the setup switches between two accounts. What the switch costs, and what it showed about where state lives."
 summary: "I run my agents under two accounts because one usage limit is not enough. Only one account can run at a time, so the whole setup has to be handed over. The handover is where I found out what lived in a session and not in the repository."
 publishedDate: 2026-12-09
 draft: false
@@ -99,3 +99,5 @@ If a single plan covered the workload, I would delete all of this. Reducing what
 I set up a second account to get past a usage limit. That is the whole reason it exists.
 
 What I got in addition was an inventory. Moving a running setup from one identity to another forced me to say what is shared, what is per account, and what cannot be moved at all, and to find out which facts were held only by a session that was about to end. The same questions apply to a server restart or a change of tooling. An account switch just asks them on a schedule.
+
+The next note, [When the Agents Became a Team](/notes/when-the-agents-became-a-team/), covers how four to six sessions share one project without getting in each other's way.

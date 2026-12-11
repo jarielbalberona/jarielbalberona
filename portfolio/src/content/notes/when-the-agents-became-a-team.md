@@ -1,6 +1,6 @@
 ---
 title: "When the Agents Became a Team"
-description: "Several coding agents on one project need roles, review tiers, and merge rules, not just a server. How I organized them, and what a week of output does and does not prove."
+description: "Several coding agents on one project need roles, review tiers, and merge rules. How I organized them, and what a week of output does and does not prove."
 summary: "A lead, lanes that each own one area, a device assistant, and fresh reviewers. Two review tiers decide what each change has to pay. Every screen of an app built in about a week, which is not the same as shipped, why the remaining risk sat with the people, and where the app stands now."
 publishedDate: 2026-12-11
 draft: false
